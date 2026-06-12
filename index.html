@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversário, Alyce 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:   #8A2BE2;
+      --purple2:  #C77DFF;
+      --purple3:  #E0AAFF;
+      --bg:       #0D0714;
+      --bg2:      #1A0533;
+      --glass:    rgba(138,43,226,0.08);
+      --border:   rgba(199,125,255,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── UTILITIES ── */
+    .serif { font-family: 'Playfair Display', serif; }
+    .center { text-align: center; }
+    .glow  { box-shadow: 0 0 30px rgba(138,43,226,.4); }
+    .card  { background: var(--glass); border: 1px solid var(--border); border-radius: 1.25rem; }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .fade.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 1.5rem; }
+    .inner  { max-width: 900px; margin: 0 auto; }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: var(--purple2);
+      margin-bottom: 1.5rem;
+    }
+    p { line-height: 1.8; color: rgba(255,255,255,.82); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 2rem 1.5rem;
+    }
+    #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-avatar {
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(199,125,255,.4);
+      box-shadow: 0 0 50px rgba(138,43,226,.5);
+      margin-bottom: 2rem;
+    }
+    #hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 7vw, 4.5rem);
+      text-shadow: 0 0 40px rgba(138,43,226,.8);
+      margin-bottom: 1rem;
+    }
+    #hero p { font-size: 1.1rem; color: rgba(255,255,255,.7); font-style: italic; max-width: 520px; margin: 0 auto 2.5rem; }
+    .btn {
+      display: inline-block;
+      padding: .85rem 2.2rem;
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(138,43,226,.6);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: scale(1.05); box-shadow: 0 0 35px rgba(138,43,226,.8); }
+
+    /* ── TIMELINE SECTIONS ── */
+    .row {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media(min-width:700px) {
+      .row       { flex-direction: row; }
+      .row.rev   { flex-direction: row-reverse; }
+    }
+    .row .text { flex: 1; }
+    .row .img  { flex: 1; }
+    .row .img img {
+      width: 100%;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 30px rgba(138,43,226,.3);
+    }
+
+    /* ── ALT BG ── */
+    .alt { background: rgba(0,0,0,.2); }
+
+    /* ── DETAILS CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .detail-card {
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .detail-card .icon { font-size: 2rem; flex-shrink: 0; }
+    .detail-card h3 { color: var(--purple2); font-size: .85rem; margin-bottom: .3rem; text-transform: uppercase; letter-spacing: .05em; }
+    .detail-card p  { color: var(--purple3); font-size: 1rem; }
+
+    /* ── MUSIC ── */
+    .music-row { display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+    @media(min-width:700px) { .music-row { flex-direction: row; } }
+    .music-row img { width: 100%; max-width: 340px; border-radius: 1.25rem; border: 1px solid var(--border); }
+    .yt-wrap { flex: 1; width: 100%; aspect-ratio: 16/9; border-radius: 1.25rem; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 0 30px rgba(138,43,226,.3); }
+    .yt-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .gallery-grid img {
+      width: 100%; aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .gallery-grid img:hover { transform: scale(1.05); box-shadow: 0 0 25px rgba(138,43,226,.5); }
+
+    /* ── MESSAGES ── */
+    .msg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .msg-card {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--purple3);
+      font-style: italic;
+    }
+
+    /* ── LETTER ── */
+    .letter-wrap { max-width: 720px; margin: 2rem auto 0; }
+    .letter-box {
+      background: linear-gradient(135deg,#1f0a3a,#2d0f52,#1a0533);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      position: relative;
+    }
+    .letter-seal {
+      position: absolute;
+      top: -1.4rem; left: 50%; transform: translateX(-50%);
+      width: 3rem; height: 3rem;
+      background: linear-gradient(135deg,var(--purple),#4a0e8f);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 0 20px rgba(138,43,226,.6);
+    }
+    .letter-preview { text-align: center; padding: 2rem 0; }
+    .letter-preview p { color: var(--purple2); font-style: italic; font-size: 1.1rem; margin-bottom: .5rem; }
+    .letter-preview small { color: rgba(255,255,255,.4); }
+    .letter-body { display: none; }
+    .letter-body.open { display: block; }
+    .letter-body p { margin-bottom: 1.1rem; font-size: .97rem; }
+    .letter-body .greeting { color: var(--purple2); font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem; }
+    .thanks-list {
+      border-left: 2px solid rgba(138,43,226,.5);
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .thanks-list p { color: var(--purple3); font-style: italic; }
+    .letter-sign { text-align: right; margin-top: 2rem; }
+    .letter-sign small { color: rgba(255,255,255,.5); font-style: italic; }
+    .letter-sign strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--purple2); text-shadow: 0 0 20px rgba(138,43,226,.6); }
+    .letter-btn {
+      display: block;
+      margin: 1.5rem auto 0;
+      padding: .75rem 2rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: background .2s;
+    }
+    .letter-btn:hover { background: rgba(138,43,226,.2); }
+
+    /* ── COUNTDOWN ── */
+    .countdown { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+    .cd-box {
+      min-width: 100px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(138,43,226,.3);
+    }
+    .cd-box span { display: block; font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; }
+    .cd-box small { font-size: .75rem; color: var(--purple2); text-transform: uppercase; letter-spacing: .1em; }
+
+    /* ── FINAL ── */
+    #final {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: rgba(0,0,0,.4);
+      padding: 3rem 1.5rem;
+    }
+    #final canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: .7; }
+    .final-content { position: relative; z-index: 1; }
+    .final-avatar {
+      width: 160px; height: 160px;
+      border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--purple3);
+      box-shadow: 0 0 40px rgba(138,43,226,.6);
+      margin-bottom: 2rem;
+    }
+    #final h2 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      text-shadow: 0 0 40px rgba(138,43,226,.8);
+      margin-bottom: 1rem;
+    }
+    #final .sub { font-size: 1.2rem; color: var(--purple3); }
+    .now-playing {
+      display: none;
+      align-items: center;
+      gap: .75rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: .6rem 1.4rem;
+      margin-top: 2rem;
+      font-size: .9rem;
+      color: var(--purple3);
+      font-style: italic;
+    }
+    .now-playing.show { display: inline-flex; }
+    .bars { display: flex; gap: 3px; align-items: flex-end; height: 16px; }
+    .bars span {
+      width: 3px; background: var(--purple); border-radius: 2px;
+      animation: bar 0.8s ease-in-out infinite alternate;
+    }
+    .bars span:nth-child(1){ animation-delay: 0s;    height: 8px; }
+    .bars span:nth-child(2){ animation-delay: .15s;  height: 14px; }
+    .bars span:nth-child(3){ animation-delay: .3s;   height: 6px; }
+    .bars span:nth-child(4){ animation-delay: .45s;  height: 12px; }
+    @keyframes bar { to { height: 4px; } }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.95);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 100%; max-height: 90vh; border-radius: .75rem; }
+    #lightbox-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none;
+      color: #fff; font-size: 2rem; cursor: pointer;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     1. HERO
+══════════════════════════════════════ -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-content fade visible">
+    <img src="./images/alyce-curly.png" alt="Alyce" class="hero-avatar" />
+    <h1 class="serif">Feliz Aniversário, Alyce 💜</h1>
+    <p>Esta é uma pequena coleção de momentos que marcaram nossa amizade.</p>
+    <a href="#comecou" class="btn">Começar</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     2. COMO TUDO COMEÇOU
+══════════════════════════════════════ -->
+<section id="comecou">
+  <div class="inner">
+    <div class="row fade">
+      <div class="text">
+        <h2>Como Tudo Começou</h2>
+        <!-- TEXTO: troque aqui se quiser mudar -->
+        <p>Foi aqui que tudo começou. Talvez nenhum de nós imaginasse o quanto essa amizade se tornaria importante.</p>
+      </div>
+      <div class="img">
+        <!-- FOTO: troque first-chat.png pela foto que quiser -->
+        <img src="./images/first-chat.png" alt="Nossa primeira conversa" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     3. A VEZ QUE VOCÊ ME CONFORTOU
+══════════════════════════════════════ -->
+<section class="alt">
+  <div class="inner">
+    <div class="row rev fade">
+      <div class="text">
+        <h2>A Vez Que Você Me Confortou</h2>
+        <!-- TEXTO: troque aqui se quiser mudar -->
+        <p>Algumas palavras ficam marcadas para sempre. Obrigado por estar presente quando eu precisei.</p>
+      </div>
+      <div class="img">
+        <!-- FOTO: troque comfort-message.png -->
+        <img src="./images/comfort-message.png" alt="Mensagem de conforto" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     4. NOSSOS MOMENTOS ENGRAÇADOS
+══════════════════════════════════════ -->
+<section>
+  <div class="inner">
+    <div class="row fade">
+      <div class="text">
+        <h2>Nossos Momentos Engraçados</h2>
+        <!-- TEXTO: troque aqui se quiser mudar -->
+        <p>Entre conversas sérias e bobagens, nunca faltaram risadas.</p>
+      </div>
+      <div class="img">
+        <!-- FOTO: troque funny-chat.png -->
+        <img src="./images/funny-chat.png" alt="Conversa engraçada" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     5. MÚSICAS QUE ME LEMBRAM VOCÊ
+══════════════════════════════════════ -->
+<section class="alt">
+  <div class="inner fade">
+    <h2 class="center">🎵 Músicas Que Me Lembram Você</h2>
+    <p class="center" style="margin-bottom:2rem">Algumas músicas acabam carregando lembranças especiais.</p>
+    <div class="music-row">
+      <!-- FOTO: troque song-lyrics.png -->
+      <img src="./images/song-lyrics.png" alt="Letra de música" />
+      <div class="yt-wrap">
+        <!-- YOUTUBE: troque o src pelo link da música preferida -->
+        <iframe src="https://www.youtube.com/embed/LD_sQFLQft8?si=YvXDQNGTUdIoGPMs"
+                title="Música" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     6. PEQUENOS DETALHES SOBRE VOCÊ
+══════════════════════════════════════ -->
+<section>
+  <div class="inner fade">
+    <h2 class="center">Pequenos Detalhes Sobre Você</h2>
+    <div class="cards-grid">
+      <div class="detail-card card">
+        <div class="icon">💜</div>
+        <div>
+          <h3>Cor favorita</h3>
+          <!-- TEXTO: troque aqui -->
+          <p>Talvez Roxo</p>
+        </div>
+      </div>
+      <div class="detail-card card">
+        <div class="icon">🎂</div>
+        <div>
+          <h3>Aniversário</h3>
+          <p>09 de Janeiro</p>
+        </div>
+      </div>
+      <div class="detail-card card">
+        <div class="icon">✨</div>
+        <div>
+          <h3>Característica especial</h3>
+          <!-- TEXTO: troque aqui -->
+          <p>Fã de Gacha Life</p>
+        </div>
+      </div>
+      <div class="detail-card card">
+        <div class="icon">🎵</div>
+        <div>
+          <h3>Música favorita</h3>
+          <!-- TEXTO: troque aqui -->
+          <p>Uma música de Blue Lock 🔵⚽</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     7. GALERIA DE MEMÓRIAS
+══════════════════════════════════════ -->
+<section class="alt">
+  <div class="inner fade">
+    <h2 class="center">Galeria de Memórias</h2>
+    <div class="gallery-grid">
+      <!-- FOTOS: troque os src ou adicione mais <img> aqui -->
+      <img src="./images/alyce-headphones.png" alt="Alyce com headphone de orelha de gato" onclick="openLightbox(this.src)" />
+      <img src="./images/alyce-karate.png"     alt="Alyce no karatê"                        onclick="openLightbox(this.src)" />
+      <img src="./images/alyce-moodboard.png"  alt="Moodboard da Alyce"                     onclick="openLightbox(this.src)" />
+      <img src="./images/alyce-curly.png"      alt="Foto da Alyce"                          onclick="openLightbox(this.src)" />
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     8. MENSAGENS ESPECIAIS
+══════════════════════════════════════ -->
+<section>
+  <div class="inner fade">
+    <h2 class="center">Mensagens Especiais</h2>
+    <div class="msg-grid">
+      <!-- MENSAGENS: troque ou adicione cartões aqui -->
+      <div class="msg-card card">"Obrigado por cada conversa."</div>
+      <div class="msg-card card">"Obrigado por cada conselho."</div>
+      <div class="msg-card card">"Obrigado por fazer parte da minha vida."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     9. CARTA PARA ALYCE
+══════════════════════════════════════ -->
+<section class="alt">
+  <div class="inner fade">
+    <h2 class="center">✉️ Uma Carta Para Você</h2>
+    <p class="center" style="color:rgba(255,255,255,.5);font-style:italic;margin-bottom:2rem">Escrita com tudo que as palavras às vezes não alcançam</p>
+    <div class="letter-wrap">
+      <div class="letter-box">
+        <div class="letter-seal">💜</div>
+
+        <div class="letter-preview" id="letter-preview">
+          <p>"Algumas coisas só fazem sentido quando escritas."</p>
+          <small>Uma carta escrita especialmente para você</small>
+        </div>
+
+        <div class="letter-body" id="letter-body">
+          <!-- CARTA: troque o texto aqui -->
+          <p class="greeting">Querida Alyce,</p>
+          <p>Talvez eu nunca consiga encontrar palavras suficientes para expressar tudo o que sinto e tudo o que gostaria de agradecer a você. Mesmo assim, quero tentar, porque existem pessoas que passam pela nossa vida e deixam lembranças, mas existem outras que deixam marcas. Você é uma dessas pessoas.</p>
+          <p>Quando nos conhecemos, eu não fazia ideia do espaço que você ocuparia na minha vida. No começo, era apenas mais uma conversa, mais um dia comum. Mas, pouco a pouco, você foi se tornando alguém diferente — alguém com quem eu queria conversar mais, compartilhar mais coisas.</p>
+          <p>Agradeço por todas as vezes que você me ouviu. Por todas as vezes que você ficou ali, mesmo quando não precisava ficar. Uma conversa, uma mensagem, uma pergunta sincera... tudo isso pode mudar completamente um dia ruim. E você fez isso inúmeras vezes sem nem perceber.</p>
+          <p>Agradeço por cada risada que tivemos. Por cada brincadeira sem sentido, por cada conversa que começou de um jeito simples e terminou horas depois. Muitos dos meus momentos favoritos dos últimos tempos têm você presente.</p>
+          <p>Agradeço pelos dias difíceis também. Porque foram nesses momentos que eu percebi o quanto nossa amizade era verdadeira. Nem sempre tudo foi perfeito, mas mesmo assim continuamos aqui. E isso me mostrou que nossa amizade não é feita apenas de momentos felizes, mas também de permanência.</p>
+          <p><strong style="color:var(--purple2)">Existem lembranças que nunca vou esquecer.</strong></p>
+          <p>Nunca vou esquecer o dia em que você me deu aquele colar. Para mim, foi muito mais do que um presente — foi uma demonstração de carinho que guardo até hoje. Nunca vou esquecer das vezes em que você deixou eu desenhar na sua mão. Nem daquela noite dos mapas demográficos, nem do dia em que fomos tomar sorvete depois do desfile.</p>
+          <p>Você trouxe cor para dias que pareciam cinza. Trouxe risadas para momentos difíceis. Trouxe conforto quando eu precisava de alguém. E por tudo isso, sou extremamente grato.</p>
+
+          <div class="thanks-list">
+            <p>Obrigado por ser exatamente quem você é.</p>
+            <p>Obrigado pela sua paciência comigo.</p>
+            <p>Obrigado por todas as conversas.</p>
+            <p>Obrigado por todas as risadas.</p>
+            <p>Obrigado por todos os conselhos.</p>
+            <p>Obrigado por todos os momentos.</p>
+            <p>Obrigado por fazer parte da minha história.</p>
+          </div>
+
+          <p>Talvez eu não demonstre sempre da melhor forma, mas quero que saiba que você é uma pessoa muito importante para mim. Mais do que consegue imaginar. Algumas pessoas deixam marcas permanentes em nossa vida. Você é uma delas.</p>
+          <p>Espero que sua vida seja repleta de felicidade, conquistas e pessoas que te façam tão bem quanto você faz para os outros. Espero que nunca esqueça o quanto é especial, o quanto é querida e o quanto sua presença faz diferença.</p>
+
+          <div class="letter-sign">
+            <small>Com todo o meu carinho,</small>
+            <strong>Eros 💜</strong>
+          </div>
+        </div>
+
+        <button class="letter-btn" id="letter-btn" onclick="toggleLetter()">✉️ Abrir carta</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     10. CONTADOR REGRESSIVO
+══════════════════════════════════════ -->
+<section>
+  <div class="inner fade center">
+    <h2>⏱ Tempo Até o Próximo Aniversário</h2>
+    <div class="countdown">
+      <div class="cd-box card glow"><span id="cd-days">0</span><small>Dias</small></div>
+      <div class="cd-box card glow"><span id="cd-hours">0</span><small>Horas</small></div>
+      <div class="cd-box card glow"><span id="cd-mins">0</span><small>Minutos</small></div>
+      <div class="cd-box card glow"><span id="cd-secs">0</span><small>Segundos</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     11. TELA FINAL
+══════════════════════════════════════ -->
+<section id="final">
+  <canvas id="confetti-canvas"></canvas>
+  <!-- Música: All the Stars — toca automaticamente ao chegar no final -->
+  <iframe id="music-player" src="" allow="autoplay; encrypted-media"
+          style="position:absolute;opacity:0;pointer-events:none;width:0;height:0" title="All the Stars"></iframe>
+  <div class="final-content fade">
+    <img src="./images/alyce-headphones.png" alt="Alyce" class="final-avatar" />
+    <h2 class="serif" style="color:#fff">Feliz aniversário, Alyce.</h2>
+    <!-- MENSAGEM FINAL: troque aqui -->
+    <p class="sub">Obrigado por todos os momentos. 💜</p>
+    <div class="now-playing" id="now-playing">
+      <div class="bars"><span></span><span></span><span></span><span></span></div>
+      All the Stars · Kendrick Lamar ft. SZA
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     LIGHTBOX
+══════════════════════════════════════ -->
+<div id="lightbox" onclick="closeLightbox()">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="Foto ampliada" onclick="event.stopPropagation()" />
+</div>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// ── PARTICLES (hero background) ──────────────────
+(function(){
+  const c = document.getElementById('particles');
+  const ctx = c.getContext('2d');
+  let pts = [];
+  function resize(){ c.width=innerWidth; c.height=innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  for(let i=0;i<40;i++) pts.push({
+    x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+    r:Math.random()*4+2, vy:-(Math.random()*.6+.2),
+    o:Math.random()*.5+.15
+  });
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(138,43,226,${p.o})`; ctx.fill();
+      p.y+=p.vy;
+      if(p.y<-10){ p.y=c.height+10; p.x=Math.random()*c.width; }
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// ── FADE IN ON SCROLL ─────────────────────────────
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{ threshold:.12 });
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+
+// ── COUNTDOWN ─────────────────────────────────────
+function updateCountdown(){
+  const now = new Date();
+  let next = new Date(now.getFullYear(),0,9); // Janeiro 9
+  if(now>=next) next = new Date(now.getFullYear()+1,0,9);
+  const diff = next - now;
+  document.getElementById('cd-days').textContent  = Math.floor(diff/86400000);
+  document.getElementById('cd-hours').textContent = Math.floor(diff/3600000%24);
+  document.getElementById('cd-mins').textContent  = Math.floor(diff/60000%60);
+  document.getElementById('cd-secs').textContent  = Math.floor(diff/1000%60);
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+
+// ── LETTER TOGGLE ─────────────────────────────────
+function toggleLetter(){
+  const body    = document.getElementById('letter-body');
+  const preview = document.getElementById('letter-preview');
+  const btn     = document.getElementById('letter-btn');
+  const open    = body.classList.toggle('open');
+  preview.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '✕ Fechar carta' : '✉️ Abrir carta';
+}
+
+// ── LIGHTBOX ──────────────────────────────────────
+function openLightbox(src){ document.getElementById('lightbox-img').src=src; document.getElementById('lightbox').classList.add('open'); }
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLightbox(); });
+
+// ── CONFETTI (final section) ──────────────────────
+(function(){
+  const c = document.getElementById('confetti-canvas');
+  const ctx = c.getContext('2d');
+  let pts=[], running=false;
+  function resize(){ c.width=innerWidth; c.height=innerHeight; }
+  resize(); window.addEventListener('resize',resize);
+  function start(){
+    if(running) return; running=true;
+    const colors=['#8A2BE2','#C77DFF','#E0AAFF','#ffffff'];
+    for(let i=0;i<120;i++) pts.push({
+      x:Math.random()*c.width, y:Math.random()*c.height-c.height,
+      w:Math.random()*10+4, h:Math.random()*10+4,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      vy:Math.random()*3+1.5, vx:Math.random()*2-1,
+      rot:Math.random()*360, rs:Math.random()*4-2
+    });
+    (function loop(){
+      ctx.clearRect(0,0,c.width,c.height);
+      pts.forEach(p=>{
+        ctx.save(); ctx.translate(p.x+p.w/2,p.y+p.h/2);
+        ctx.rotate(p.rot*Math.PI/180);
+        ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        ctx.restore();
+        p.y+=p.vy; p.x+=p.vx; p.rot+=p.rs;
+        if(p.y>c.height){ p.y=-20; p.x=Math.random()*c.width; }
+      });
+      if(running) requestAnimationFrame(loop);
+    })();
+  }
+  const finalSec = document.getElementById('final');
+  new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){ start(); triggerMusic(); }
+  },{ threshold:.3 }).observe(finalSec);
+})();
+
+// ── AUTOPLAY MUSIC (All the Stars) ───────────────
+let musicPlayed = false;
+function triggerMusic(){
+  if(musicPlayed) return; musicPlayed=true;
+  // MÚSICA FINAL: troque o ID do YouTube (JQbjS0_ZfJ0 = All the Stars)
+  document.getElementById('music-player').src =
+    'https://www.youtube.com/embed/JQbjS0_ZfJ0?autoplay=1&controls=0&loop=1&playlist=JQbjS0_ZfJ0';
+  setTimeout(()=>document.getElementById('now-playing').classList.add('show'),800);
+}
+</script>
+</body>
+</html>
